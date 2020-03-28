@@ -239,6 +239,36 @@ public class DemoApplicationTests {
 
 }
 ```
+运行程序： 打印出 hello~,说明注入成功！！！
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/image004.png)
+
+*虽然@Controller是用来处理URL的请求，但是上面的代码并没有对请求做任何回应，所以访问localhost:8080不会有任何反应。
+
+如果我们放开注释的部分在运行springboot主程序，然后访问localhost:8080/hello,浏览器中将返回hello world!
+
+代码部分：
+```
+package com.example.demo.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+@Controller
+public class HelloController {
+
+    @RequestMapping("hello")
+    @ResponseBody
+    public String hello(){
+        return"hello world！";
+    }
+
+    public void getName(){
+        System.out.println("hello~");
+    }
+
+}
+```
 
 
 
