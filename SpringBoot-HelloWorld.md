@@ -270,6 +270,53 @@ public class HelloController {
 }
 ```
 
+@Service 业务层
+在com.example.demo 下新建包services
+新建HelloService.java
+
+```
+package com.example.demo.services;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class HelloService {
+    public void getService(){
+        System.out.println("This is service~~!");
+    }
+}
+```
+
+修改DemoApplicationTests.java，增加HelloService的引用
+```
+package com.example.demo;
+
+import com.example.demo.controller.HelloController;
+import com.example.demo.services.HelloService;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class DemoApplicationTests {
+
+	@Autowired
+	HelloController helloController;
+
+	@Autowired
+	HelloService helloService;
+
+	@Test
+	public void contextLoads() {
+		helloController.getName();
+
+		helloService.getService();
+	}
+}
+```
 
 
 
