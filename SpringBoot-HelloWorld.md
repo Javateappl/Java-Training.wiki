@@ -322,5 +322,208 @@ public class DemoApplicationTests {
 ![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/image005.png)
 
 
+@Component 如果新增的模块不属于任何一层，无法明确归类的话，就可以放在这里。
+
+在com.example.demo 下新建包components
+
+新建HelloComponent.java
+```
+package com.example.demo.components;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class HelloComponent {
+    public void getComponent(){
+        System.out.println("Hello Component!");
+    }
+}
+```
+
+修改DemoApplicationTests.java，增加HelloComponent的引用
+```
+package com.example.demo;
+
+import com.example.demo.components.HelloComponent;
+import com.example.demo.controller.HelloController;
+import com.example.demo.services.HelloService;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class DemoApplicationTests {
+
+	@Autowired
+	HelloController helloController;
+
+	@Autowired
+	HelloService helloService;
+
+	@Autowired
+	HelloComponent helloComponent;
+
+	@Test
+	public void contextLoads() {
+		helloController.getName();
+
+		helloService.getService();
+
+		helloComponent.getComponent();
+	}
+}
+```
+
+* @Configuration配置又称java配置
+* 通过@Configuration来声明当前类是一个配置类，然后通过@Bean注解在方法上，来声明当前方法的返回值是一个Bean。本质上也是@Component
+什么时候用@Configuration，什么时候用注解配置呢？
+* 原则： 全局配置使用java配置（如数据库相关，MVC相关），业务BEAN的配置使用注解配置。 
+* @Configuration中所有带@Bean注解的方法都会被动态代理，调用该方法返回的都是同一个实例。
+* @Bean一般是用在导入第三方的包
+
+新建一个package – user
+
+新建文件User.java
+
+```
+
+package com.example.demo.user;
+
+public class User {
+    @Override
+    public String toString() {
+        return "User{" +
+                "name='" + name + '\'' +
+                ", age=" + age +
+                ", address='" + address + '\'' +
+                '}';
+    }
+
+    public String name;
+    public int age;
+    public String address;
+
+}
+```
+
+新建一个package – congiguration
+
+新建文件Configurations.java
+```
+package com.example.demo.configuration;
+
+import com.example.demo.user.User;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class Configurations {
+    @Bean
+    public User user(){
+        return new User();
+    }
+}
+```
+修改DemoApplicationTests.java
+```
+package com.example.demo;
+
+import com.example.demo.components.HelloComponent;
+import com.example.demo.controller.HelloController;
+import com.example.demo.services.HelloService;
+import com.example.demo.user.User;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.test.context.junit4.SpringRunner;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class DemoApplicationTests {
+
+	@Autowired
+	HelloController helloController;
+
+	@Autowired
+	HelloService helloService;
+
+	@Autowired
+	HelloComponent helloComponent;
+
+	@Autowired
+	User user;
+
+	@Test
+	public void contextLoads() {
+		helloController.getName();
+
+		helloService.getService();
+
+		helloComponent.getComponent();
+
+		user.address = "hello ~~~~~~~~~~~~~~~~~~~~~~";
+		System.out.println(user.toString());
+
+		AnnotationConfigApplicationContext applicationContext = new AnnotationConfigApplicationContext(DemoApplication.class);
+		String[] defin = applicationContext.getBeanDefinitionNames();
+		for(String name:defin)
+			System.out.println(name);
+	}
+
+}
+```
+运行上述代码，可以发现user已经被注入可以使用了。
+
+@ComponentScan注解是什么？
+
+其实很简单，@ComponentScan主要就是定义扫描的路径从中找出标识了需要装配的类自动装配到spring的bean容器中。
+
+也就是说上面的组件可以被注入是因为他们和主程序DemoApplication在同一个包demo下面，所以可以被自动识别。如果需要注册的组件不在同一个包，就需要@ComponentScan来注册。
+
+新建一个包com.example.another
+
+新建文件ComponentTest.java
+```
+package com.example.another;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class ComponentTest {
+}
+```
+这时候运行测试程序会发现在IOC中，并没有这个组件。
+
+修改Configurations.java 增加@ComponentScan
+```
+package com.example.demo.configuration;
+
+import com.example.demo.user.User;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan(value="com.example.another")
+public class Configurations {
+    @Bean
+    public User user(){
+        return new User();
+    }
+}
+```
+这是在运行测试代码，发现新的组件已经存在IOC中了。
+
+
+
+
+
+
+
 
 
