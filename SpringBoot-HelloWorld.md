@@ -79,6 +79,28 @@ SpringBoot是由Pivotal团队在2013年开始研发、2014年4月发布第一个
 </project>
 ```
 
+### 下面是Springboot主程序。
+```
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * 用@SpringBootApplication 来标注一个主程序类，说明这是一个SpringBoot应用
+ */
+@SpringBootApplication
+public class DemoApplication {
+
+	public static void main(String[] args) {
+		//Spring应用启动起来
+		//调用run方法来创建Springapplication对象，参数就是当前类本身。或者是包含@SpringBootApplication标签的类。
+		SpringApplication.run(DemoApplication.class, args);
+	}
+
+}
+```
+### 上面这个程序没有任何功能。运行结果如下：
 
 
 
