@@ -519,6 +519,41 @@ public class Configurations {
 ```
 这是在运行测试代码，发现新的组件已经存在IOC中了。
 
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/image006.png)
+
+### 代码目录结构
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/image007.png)
+
+* @RestController注解
+* @RestController注解相当于@ResponseBody ＋ @Controller合在一起的作用。返回json数据。
+* 在Controller包下，新建HelloRestController.java
+```
+package com.example.demo.controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+public class HelloRestController {
+    @RequestMapping(value="/helloworld")
+    public Map<String, String> hello(){
+        Map<String, String> helloWrold = new HashMap<>();
+        helloWrold.put("name", "sam");
+        helloWrold.put("age", "16");
+        helloWrold.put("sex", "male");
+
+        return helloWrold;
+    }
+}
+```
+启动程序，访问localhost:8080/helloworld
+
+
+
+
 
 
 
