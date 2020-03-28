@@ -44,3 +44,8 @@ public class TestProperties {
     }
 }
 ```
+**通过这种方式读取值时，需要使用@PropertySource来指定properties文件的路径。**
+
+配置文件一般放在src\main\resources目录下
+
+
