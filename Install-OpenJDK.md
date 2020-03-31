@@ -17,6 +17,16 @@ JAVA_HOME = C:\OpenJDK\jdk-14
 CLASS_PATH = %JAVA_HOME%\bin;%JAVA_HOME%\lib\dt.jar;%JAVA_HOME%\lib\tools.jar;
 ![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK4.png)
 
+## **Add below info to Path:**
+%JAVA_HOME%\bin
+
+%JAVA_HOME%\jre\bin
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK5.png)
+
+## **Save and open command line window**
+Type java –version
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK6.png)
+
 
 
 
