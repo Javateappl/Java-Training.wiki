@@ -8,6 +8,15 @@ Find correct version and download.
 We unzip JDK 14 to below folder. C:\OpenJDK\jdk-14
 ![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK2.png)
 
+## **Environment Setup**
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK3.png)
+
+## **Add System Variable**
+JAVA_HOME = C:\OpenJDK\jdk-14
+
+CLASS_PATH = %JAVA_HOME%\bin;%JAVA_HOME%\lib\dt.jar;%JAVA_HOME%\lib\tools.jar;
+![](https://github.com/Javateappl/Java-Training/blob/master/springboot/img/JDK/JDK4.png)
+
 
 
 
