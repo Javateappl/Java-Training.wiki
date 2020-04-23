@@ -13,3 +13,11 @@
 
 1. Maven proxy
    modify ~/.m2/setting.xml. if there is no setting.xml file, then copy $M2_HOME/conf/setting.xml to this folder.
+
+1. NPM
+
+   npm config set proxy=http://127.0.0.1:8087
+   npm config set registry=http://registry.npmjs.org
+
+   npm config delete proxy
+   npm config delete https-proxy
