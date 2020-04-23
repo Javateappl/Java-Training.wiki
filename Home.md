@@ -10,3 +10,6 @@
 1. 读取properties
 
    [how to read properties](https://github.com/Javateappl/Java-Training/wiki/Properties)
+
+1. Maven proxy
+   modify ~/.m2/setting.xml. if there is no setting.xml file, then copy $M2_HOME/conf/setting.xml to this folder.
